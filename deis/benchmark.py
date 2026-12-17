@@ -12,7 +12,7 @@ from torchvision.utils import save_image
 from sampler import DiscreteDEIS, load_upstream
 
 # Share the DAED experiment's checkpoint, dataset, and quality protocol.
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "colored_mnist_daed"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "daed"))
 from data import colored_mnist, quantize
 from method import make_diffusions, make_unet, sample_reverse
 from metrics import DigitColorClassifier, digit_color_histogram, frechet, representations

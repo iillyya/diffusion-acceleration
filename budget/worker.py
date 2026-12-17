@@ -18,7 +18,7 @@ from report import write_json
 
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT), str(ROOT / "colored_mnist_daed")]
+sys.path[:0] = [str(ROOT), str(ROOT / "daed")]
 
 from data import colored_mnist, quantize
 from guided_diffusion.gaussian_diffusion import GaussianDiffusion
@@ -54,7 +54,7 @@ def respaced_ddpm(diffusion, teacher, nfe, device):
 
 
 def load_vae(checkpoint, config, device):
-    from colored_mnist_es_ddpm.vae import ColoredMNISTVAE
+    from es_ddpm.vae import ColoredMNISTVAE
 
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     settings = state["settings"]
@@ -66,7 +66,7 @@ def load_vae(checkpoint, config, device):
 
 
 def load_hsivi(jobs, source, config, teacher_path, teacher, diffusion, device):
-    from colored_mnist_hsivi import hsivi
+    from hsivi import hsivi
 
     upstream = hsivi.load_upstream(source)
     revision = subprocess.run(["git", "-C", str(source), "rev-parse", "HEAD"],
@@ -137,7 +137,7 @@ def prepare(jobs, plan, config, diffusion, teacher, teacher_path, device):
             samplers[job["name"]] = (draw, (3, 28, 28), (teacher,), ())
     solver_jobs = [job for job in jobs if job["method"] in ("DDIM", "DEIS")]
     if solver_jobs:
-        from colored_mnist_deis.sampler import DiscreteDEIS, load_upstream
+        from deis.sampler import DiscreteDEIS, load_upstream
 
         upstream = load_upstream(Path(plan["deis_source"]))
         for job in solver_jobs:
@@ -148,7 +148,7 @@ def prepare(jobs, plan, config, diffusion, teacher, teacher_path, device):
 
     es_jobs = [job for job in jobs if job["method"] == "ES-DDPM"]
     if es_jobs:
-        from colored_mnist_es_ddpm.sampler import make_diffusion as make_es_diffusion
+        from es_ddpm.sampler import make_diffusion as make_es_diffusion
 
         es_diffusion = make_es_diffusion(Path(plan["es_source"]), diffusion.betas)
         vae, latent_dim = load_vae(plan["vae"], config, device)

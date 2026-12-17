@@ -12,11 +12,10 @@ import time
 import torch
 from torchvision.utils import save_image
 
-from hsivi import fit, load_trained, load_upstream, make_bridge, make_model, sample, synchronize
-
 PROJECT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT / "colored_mnist_daed"))
+sys.path[:0] = [str(PROJECT), str(PROJECT / "daed")]
 from data import colored_mnist, quantize
+from hsivi.hsivi import fit, load_trained, load_upstream, make_bridge, make_model, sample, synchronize
 from method import make_diffusions, make_unet, sample_reverse
 from metrics import DigitColorClassifier, digit_color_histogram, frechet, representations
 from run import save_checkpoint, write_snr
@@ -26,7 +25,7 @@ from sweep import load_ema
 def options():
     parser = argparse.ArgumentParser(description="Train and benchmark HSIVI-SM on a pretrained Colored MNIST DDPM")
     parser.add_argument("--hsivi-source", type=Path, required=True, help="official HSIVI checkout")
-    parser.add_argument("--baseline-run", type=Path, default=PROJECT / "colored_mnist_daed/runs/daed_default")
+    parser.add_argument("--baseline-run", type=Path, default=PROJECT / "daed/runs/daed_default")
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, help="MNIST root (default: DAED config)")
     parser.add_argument("--download", action="store_true", help="download MNIST for evaluation")

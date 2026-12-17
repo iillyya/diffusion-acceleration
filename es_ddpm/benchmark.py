@@ -13,7 +13,7 @@ from torchvision.utils import save_image
 from sampler import make_diffusion
 
 PROJECT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT / "colored_mnist_daed"))
+sys.path.insert(0, str(PROJECT / "daed"))
 from data import colored_mnist, quantize
 from guided_diffusion.gaussian_diffusion import get_named_beta_schedule
 from method import make_unet
@@ -26,7 +26,7 @@ from vae import fit_vae
 def options():
     parser = argparse.ArgumentParser(description="Benchmark the official ES-DDPM sampler on Colored MNIST")
     parser.add_argument("--es-ddpm-source", type=Path, required=True, help="official ES-DDPM checkout")
-    parser.add_argument("--baseline-run", type=Path, default=PROJECT / "colored_mnist_daed/runs/daed_default")
+    parser.add_argument("--baseline-run", type=Path, default=PROJECT / "daed/runs/daed_default")
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, help="MNIST root; defaults to the DAED configuration")
     parser.add_argument("--download", action="store_true")

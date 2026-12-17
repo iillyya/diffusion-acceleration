@@ -7,9 +7,9 @@ __pycache__/
 *.pth
 *.ckpt
 *.log
-/colored_mnist_*/data/
-/colored_mnist_*/runs/
-/colored_mnist_budget/report_figures/
+data/
+runs/
+/budget/report_figures/
 /deis-upstream/
 /es-ddpm-upstream/
 /hsivi-upstream/

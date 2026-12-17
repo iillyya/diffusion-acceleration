@@ -6,11 +6,11 @@ This project studies how to speed up diffusion sampling on red–green Colored M
 
 | Directory | Contents |
 | --- | --- |
-| [colored_mnist_daed/](colored_mnist_daed/) | Shared Colored MNIST loader, DDPM and DAED training, evaluation metrics, and DAED split sweeps. |
-| [colored_mnist_deis/](colored_mnist_deis/) | Matched-step DDIM and DEIS samplers and benchmark. |
-| [colored_mnist_es_ddpm/](colored_mnist_es_ddpm/) | VAE training and early-stopped DDPM sampling. |
-| [colored_mnist_hsivi/](colored_mnist_hsivi/) | HSIVI-SM student training and sampling. |
-| [colored_mnist_budget/](colored_mnist_budget/) | Shared benchmarking by runtime and evaluation count, result aggregation, and report figures. |
+| [daed/](daed/) | Shared Colored MNIST loader, DDPM and DAED training, evaluation metrics, and DAED split sweeps. |
+| [deis/](deis/) | Matched-step DDIM and DEIS samplers and benchmark. |
+| [es_ddpm/](es_ddpm/) | VAE training and early-stopped DDPM sampling. |
+| [hsivi/](hsivi/) | HSIVI-SM student training and sampling. |
+| [budget/](budget/) | Shared benchmarking by runtime and evaluation count, result aggregation, and report figures. |
 | [notebooks/](notebooks/) | Combined comparison and separate DAED, DEIS, and HSIVI-SM analyses with saved outputs. |
 
 ## Run
@@ -19,8 +19,8 @@ Use Python 3.12 and a CUDA-enabled PyTorch build for full GPU experiments. Run c
 
 ~~~bash
 python -m pip install -r requirements.txt
-python colored_mnist_daed/run.py --download --device cuda \
-  --run-dir colored_mnist_daed/runs/daed_default
+python daed/run.py --download --device cuda \
+  --run-dir daed/runs/daed_default
 ~~~
 
 The method benchmarks reuse the baseline DDPM and classifier produced by this run. DEIS, ES-DDPM, and HSIVI-SM import the corresponding authors' code from separate checkouts.
@@ -37,15 +37,15 @@ git -C ../hsivi-upstream sparse-checkout set models torch_utils
 Train the shared ES-DDPM VAE in the default checkpoint directory before running the combined benchmark.
 
 ~~~bash
-python colored_mnist_es_ddpm/benchmark.py --es-ddpm-source ../es-ddpm-upstream \
-  --device cuda --run-dir colored_mnist_es_ddpm/runs/es_ddpm_gpu2
-python colored_mnist_budget/benchmark.py --gpus 0 --train-hsivi-nfe 5 10 20 \
-  --run-dir colored_mnist_budget/runs/benchmark
+python es_ddpm/benchmark.py --es-ddpm-source ../es-ddpm-upstream \
+  --device cuda --run-dir es_ddpm/runs/es_ddpm_gpu2
+python budget/benchmark.py --gpus 0 --train-hsivi-nfe 5 10 20 \
+  --run-dir budget/runs/benchmark
 ~~~
 
 Each benchmark exposes its settings with *--help*. To rerun the analysis notebooks or regenerate the report figures, use the saved benchmark outputs in the run directories referenced by the analysis code. MNIST downloads, checkpoints, and run directories are generated locally.
 
-The adapted DAED modules retain their [upstream MIT license](colored_mnist_daed/UPSTREAM_LICENSE). [DAED author implementation](https://github.com/KamilDeja/analysing_ddgm/tree/c31f49863f2452736fbc65effb8a8926ae45b34d).
+The adapted DAED modules retain their [upstream MIT license](daed/UPSTREAM_LICENSE). [DAED author implementation](https://github.com/KamilDeja/analysing_ddgm/tree/c31f49863f2452736fbc65effb8a8926ae45b34d).
 
 ## Papers
 

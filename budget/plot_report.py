@@ -13,7 +13,7 @@ from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
 
 ROOT = Path(__file__).resolve().parent
-DAED_RUNS = ROOT.parent / "colored_mnist_daed" / "runs"
+DAED_RUNS = ROOT.parent / "daed" / "runs"
 RUNS = (
     "matched_time_four_MHgIQZ",
     "matched_time_daed_es_GvJmRI",
