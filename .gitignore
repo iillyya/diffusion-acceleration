@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+*.pt
+*.pth
+*.ckpt
+*.log
+/colored_mnist_*/data/
+/colored_mnist_*/runs/
+/colored_mnist_budget/report_figures/
+/deis-upstream/
+/es-ddpm-upstream/
+/hsivi-upstream/
